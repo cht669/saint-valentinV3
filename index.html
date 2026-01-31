@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pour Maé 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .question {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 100%;
+            max-width: 250px;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        #noBtn:active {
+            background: #e0e0e0;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #667eea;
+            min-height: 30px;
+            font-weight: 500;
+        }
+
+        .matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .love-message {
+            position: fixed;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff1493;
+            animation: float 3s ease-out forwards;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .heart-particle {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 99;
+            animation: heartFloat 2s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) rotate(720deg) scale(2);
+            }
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-150px) scale(1.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) scale(0.5);
+            }
+        }
+
+        .shake {
+            animation: shake 0.3s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-10px, -10px) rotate(-2deg); }
+            20% { transform: translate(10px, 10px) rotate(2deg); }
+            30% { transform: translate(-10px, 10px) rotate(-2deg); }
+            40% { transform: translate(10px, -10px) rotate(2deg); }
+            50% { transform: translate(-10px, -10px) rotate(-2deg); }
+            60% { transform: translate(10px, 10px) rotate(2deg); }
+            70% { transform: translate(-10px, 10px) rotate(-2deg); }
+            80% { transform: translate(10px, -10px) rotate(2deg); }
+            90% { transform: translate(-10px, -10px) rotate(-2deg); }
+        }
+
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 200;
+            animation: flash 0.1s infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { background: rgba(255, 255, 255, 0); }
+            50% { background: rgba(255, 255, 255, 0.8); }
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 35px;
+            border-radius: 25px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            text-align: center;
+            animation: popupAppear 0.6s ease forwards;
+            max-width: 90%;
+        }
+
+        @keyframes popupAppear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(10deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .popup h2 {
+            color: white;
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .popup p {
+            color: white;
+            font-size: 1.3em;
+            line-height: 1.8;
+            font-weight: 500;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .popup .name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffe6f0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 150;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            .question {
+                font-size: 1em;
+            }
+            button {
+                font-size: 1.1em;
+                padding: 15px 40px;
+            }
+            .popup h2 {
+                font-size: 2.2em;
+            }
+            .popup p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pour Maé 💕</h1>
+        <p class="question">Veux-tu passer la Saint-Valentin avec moi ? 🌹</p>
+        <div class="buttons">
+            <button id="yesBtn">Oui 💖</button>
+            <button id="noBtn">Non</button>
+        </div>
+        <div class="message" id="message"></div>
+    </div>
+
+    <canvas class="matrix hidden" id="matrixCanvas"></canvas>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const container = document.querySelector('.container');
+        const matrixCanvas = document.getElementById('matrixCanvas');
+        const ctx = matrixCanvas.getContext('2d');
+
+        let yesCount = 0;
+        let noCount = 0;
+        let baseScale = 1;
+
+        const noMessages = [
+            "T'es sûr ? 🥹",
+            "Réfléchis bien ! 🥹",
+            "Vraiment ? 🥺",
+            "Ça me rend triste... 😢",
+            "Allez, dis oui ! 💕",
+            "Dernière chance ! 🙏",
+            "S'il te plaît... 🥹"
+        ];
+
+        const yesMessages = [
+            "C'est vrai ? 😍",
+            "Tu es sûre ? 💕",
+            "Vraiment vraiment ? 🥰",
+            "Promis ? 💖",
+            "Dernière confirmation ! 🎉"
+        ];
+
+        const loveMessages = [
+            "Je t'aime Maé ❤️",
+            "Maé tu es magnifique 💕",
+            "Mon amour 💖",
+            "Forever 💝",
+            "Ma chérie 🌹",
+            "Tu me rends heureux 😍",
+            "À jamais 💞",
+            "Mon cœur 💗",
+            "Je t'adore 💘",
+            "Ma princesse 👑",
+            "Mon tout 💓",
+            "Ma vie 💗",
+            "Maé ❤️",
+            "I love you 😘",
+            "Ma belle 🌺",
+            "Tu es parfaite 💖",
+            "Pour toujours Maé 💝"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            if (noCount < noMessages.length) {
+                message.textContent = noMessages[noCount];
+                noCount++;
+            } else {
+                message.textContent = noMessages[Math.floor(Math.random() * noMessages.length)];
+            }
+            container.classList.add('shake');
+            setTimeout(() => container.classList.remove('shake'), 500);
+        });
+
+        yesBtn.addEventListener('click', () => {
+            yesCount++;
+
+            if (yesCount <= 5) {
+                message.textContent = yesMessages[yesCount - 1] || "Encore ! 💕";
+                baseScale += 0.3;
+                yesBtn.style.transform = `scale(${baseScale})`;
+
+                if (yesCount === 5) {
+                    setTimeout(() => {
+                        explode();
+                    }, 300);
+                }
+            }
+        });
+
+        function explode() {
+            // Vibration mobile
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200, 100, 300, 100, 300]);
+            }
+
+            // Shake continu du body
+            document.body.classList.add('shake');
+
+            // Disparition des boutons
+            yesBtn.style.transform = 'scale(0)';
+            yesBtn.style.opacity = '0';
+            noBtn.style.opacity = '0';
+            message.textContent = '';
+
+            // Flash blanc répété
+            const flash = document.createElement('div');
+            flash.className = 'flash';
+            document.body.appendChild(flash);
+
+            setTimeout(() => {
+                // Démarrer toutes les animations
+                startMatrix();
+                spawnMassiveLoveMessages();
+                spawnParticles();
+                spawnHearts();
+                spawnFireworks();
+
+                setTimeout(() => {
+                    flash.remove();
+                    document.body.classList.remove('shake');
+                    showFinalPopup();
+                }, 5000);
+            }, 500);
+        }
+
+        function startMatrix() {
+            matrixCanvas.classList.remove('hidden');
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+
+            const fontSize = 14;
+            const columns = matrixCanvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+                ctx.fillStyle = '#0F0';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = String.fromCharCode(Math.random() * 128);
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            const matrixInterval = setInterval(drawMatrix, 33);
+
+            setTimeout(() => {
+                clearInterval(matrixInterval);
+                matrixCanvas.classList.add('hidden');
+            }, 5000);
+        }
+
+        function spawnMassiveLoveMessages() {
+            // 80 messages au lieu de 30
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const msg = document.createElement('div');
+                    msg.className = 'love-message';
+                    msg.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+                    msg.style.left = Math.random() * window.innerWidth + 'px';
+                    msg.style.top = Math.random() * window.innerHeight + 'px';
+                    msg.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    document.body.appendChild(msg);
+
+                    setTimeout(() => msg.remove(), 3000);
+                }, i * 60);
+            }
+        }
+
+        function spawnParticles() {
+            const colors = ['#ff1493', '#ff69b4', '#ff00ff', '#da70d6', '#ba55d3', '#9370db', '#8a2be2'];
+
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.left = '50%';
+                    particle.style.top = '50%';
+                    particle.style.width = (5 + Math.random() * 15) + 'px';
+                    particle.style.height = particle.style.width;
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 200 + Math.random() * 400;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+
+                    particle.style.transition = 'all 2s ease-out';
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                        particle.style.opacity = '0';
+                    }, 10);
+
+                    setTimeout(() => particle.remove(), 2000);
+                }, i * 10);
+            }
+        }
+
+        function spawnHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘', '💞'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = (window.innerHeight - 50) + 'px';
+                    heart.style.fontSize = (30 + Math.random() * 40) + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function spawnFireworks() {
+            const colors = ['#ff1493', '#ff69b4', '#ff00ff', '#ffd700', '#ff6347', '#00ff00', '#00ffff'];
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+
+                    for (let j = 0; j < 30; j++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.backgroundColor = color;
+                        firework.style.left = x + 'px';
+                        firework.style.top = y + 'px';
+
+                        const angle = (j / 30) * Math.PI * 2;
+                        const distance = 100 + Math.random() * 100;
+                        const tx = Math.cos(angle) * distance;
+                        const ty = Math.sin(angle) * distance;
+
+                        firework.style.transition = 'all 1s ease-out';
+                        document.body.appendChild(firework);
+
+                        setTimeout(() => {
+                            firework.style.transform = `translate(${tx}px, ${ty}px)`;
+                            firework.style.opacity = '0';
+                        }, 10);
+
+                        setTimeout(() => firework.remove(), 1000);
+                    }
+                }, i * 300);
+            }
+        }
+
+        function showFinalPopup() {
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.innerHTML = `
+                <h2>💖</h2>
+                <p>J'avais tellement hâte que tu dises oui...<br><br>
+                <span class="name">Maé</span>,<br>
+                tu viens de rendre ce 14 février<br>
+                encore plus spécial ✨<br><br>
+                Je t'aime ❤️</p>
+            `;
+            document.body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
